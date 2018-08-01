@@ -1,1 +1,1 @@
-Welcome to the peatio wiki!
+Welcome to the peatio wiki
