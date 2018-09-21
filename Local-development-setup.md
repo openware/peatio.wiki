@@ -1,7 +1,7 @@
 This setup you should use for development and for figuring out how the platform works.
 
 There are few options for setup Peatio for local development
-* ## Doker compose 
+* ## Docker compose 
 
 Why use Docker as a development environment?
 
