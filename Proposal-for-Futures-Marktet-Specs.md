@@ -1,6 +1,6 @@
 # schema change
 
-Introduction New Data Model "Position" to record member's position for each futures market.
+Introduction New Data Model "Position" to record member's positions for each futures market.
 ```
 #  member_id  :integer          not null
 #  market_id  :string(20)       not null
@@ -12,3 +12,12 @@ Introduction New Data Model "Position" to record member's position for each futu
 ```
 volume * avg_price + credit = 0
 ```
+
+And update `markets` table with new columns
+```
+#  base             :string(255)      default("spot")
+#  expired_at       :datetime
+#  margin_rate      :decimal(32, 16)  default(0.1), not null
+#  maintenance_rate :decimal(2, 2)    default(0.75), not null
+```
+`base` specifies whether the market is of 'spot' or 'futures'.
