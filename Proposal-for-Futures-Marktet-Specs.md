@@ -1,0 +1,14 @@
+# schema change
+
+Introduction New Data Model "Position" to record member's position for each futures market.
+```
+#  member_id  :integer          not null
+#  market_id  :string(20)       not null
+#  volume     :integer          default(0), not null
+#  margin     :decimal(32, 16)  default(0.0), not null
+#  credit     :decimal(32, 16)  default(0.0), not null
+```
+`margin` store the margin value subs from quote unit account. `credit` store the sum of the values of the orders that build up the position in quote unit. Keep the sign of `credit` value of the opposite of the `volume`. This makes 
+```
+volume * avg_price + credit = 0
+```
