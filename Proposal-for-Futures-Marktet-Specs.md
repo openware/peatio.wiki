@@ -12,6 +12,12 @@ Introduction New Data Model "Position" to record member's positions for each fut
 ```
 volume * avg_price + credit = 0
 ```
+i.e. A filled long order of 'BTC1903` at price 3000 USD and 10 volume, with margin_rate 10%, gives
+```
+position.volume += 3
+position.credit -= 3 * 3000
+position.margin += about 3 * 3000 * 0.10 (depends on the current position)
+```
 
 And update `markets` table with new columns
 ```
