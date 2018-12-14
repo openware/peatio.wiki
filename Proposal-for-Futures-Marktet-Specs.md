@@ -1,4 +1,4 @@
-# schema change
+## schema change
 
 Introduction New Data Model "Position" to record member's positions for each futures market.
 ```
@@ -27,3 +27,8 @@ And update `markets` table with new columns
 #  maintenance_rate :decimal(2, 2)    default(0.75), not null
 ```
 `base` specifies whether the market is of 'spot' or 'futures'.
+
+## Order Executing
+
+trades are executed by transferring margins between positions and quote unit accounts, instead of funds transfers between accounts.
+
